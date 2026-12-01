@@ -1,0 +1,41 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.map-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #a0a0a0 !important;
+}
+
+.maplibregl-ctrl-attrib button {
+  filter: invert(1);
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: #1e1e1e !important;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background-color: #1e1e1e !important;
+}
