@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Map, NavigationControl, setWorkerUrl } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { addCampusPerimeter } from "../components/map/CampusPerimeter";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 import "../styles/map.css";
 
@@ -24,11 +25,11 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       style: "https://tiles.openfreemap.org/styles/dark",
       center,
       zoom,
-      minZoom: 12
+      minZoom: 12,
     });
 
-    // Hide unwanted map layers once the style has loaded
-    map.on("load", () => {
+    // hide unwanted map layers once the style has loaded
+    map.on("load", async () => {
       const layers = map.getStyle().layers;
 
       layers?.forEach((layer) => {
@@ -41,12 +42,12 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
           sourceLayer.includes("poi") ||
           id.includes("building") ||
           id.includes("poi")
-          // id.includes("label") ||
-          // id.includes("icon")
         ) {
           map.setLayoutProperty(layer.id, "visibility", "none");
         }
       });
+
+      await addCampusPerimeter(map);
     });
 
     map.addControl(new NavigationControl(), "top-right");
