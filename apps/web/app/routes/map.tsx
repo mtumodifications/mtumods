@@ -1,9 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Map, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import { addCampusPerimeter } from "../components/map/CampusPerimeter";
-import "maplibre-gl/dist/maplibre-gl.css";
 
+import { addCampusPerimeter } from "../components/map/CampusPerimeter";
+import {
+  focusBuilding,
+  clearBuildingSelection,
+  addCampusBuildings,
+} from "../components/map/CampusBuildings";
+
+import "maplibre-gl/dist/maplibre-gl.css";
 import "../styles/map.css";
 
 setWorkerUrl(workerUrl);
@@ -48,11 +54,38 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       });
 
       await addCampusPerimeter(map);
+      await addCampusBuildings(map);
     });
 
     map.addControl(new NavigationControl(), "top-right");
 
     mapInstance.current = map;
+
+    map.on("click", "cork-buildings-fill", (event) => {
+      const feature = event.features?.[0];
+
+      if (!feature) return;
+
+      focusBuilding(map, feature);
+    });
+
+    map.on("click", (event) => {
+      const features = map.queryRenderedFeatures(event.point, {
+        layers: ["cork-buildings-fill"],
+      });
+
+      if (features.length === 0) {
+        clearBuildingSelection(map);
+      }
+    });
+
+    map.on("mouseenter", "cork-buildings-fill", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+
+    map.on("mouseleave", "cork-buildings-fill", () => {
+      map.getCanvas().style.cursor = "";
+    });
 
     return () => {
       map.remove();

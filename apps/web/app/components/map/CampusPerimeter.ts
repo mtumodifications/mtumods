@@ -17,7 +17,6 @@ function chaikinSmooth(ring: Position[], iterations = 2): Position[] {
       const p2 = points[i + 1];
 
       const q: Position = [0.75 * p1[0] + 0.25 * p2[0], 0.75 * p1[1] + 0.25 * p2[1]];
-
       const r: Position = [0.25 * p1[0] + 0.75 * p2[0], 0.25 * p1[1] + 0.75 * p2[1]];
 
       smoothed.push(q, r);
