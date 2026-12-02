@@ -3,6 +3,7 @@ import { Map, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import { addCampusPerimeter } from "../components/map/CampusPerimeter";
+import { addCampusGreenSpaces } from "~/components/map/CampusGreenSpaces";
 import {
   focusBuilding,
   clearBuildingSelection,
@@ -54,6 +55,8 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       });
 
       await addCampusPerimeter(map);
+      await addCampusGreenSpaces(map);
+
       await addCampusBuildings(map);
     });
 
