@@ -9,6 +9,11 @@ import {
   clearBuildingSelection,
   addCampusBuildings,
 } from "../components/map/CampusBuildings";
+import {
+  addCampusParkingAreas,
+  focusParkingArea,
+  clearParkingAreaSelection,
+} from "../components/map/CampusParkingAreas";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../styles/map.css";
@@ -58,6 +63,7 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       await addCampusGreenSpaces(map);
 
       await addCampusBuildings(map);
+      await addCampusParkingAreas(map);
     });
 
     map.addControl(new NavigationControl(), "top-right");
@@ -72,6 +78,14 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       focusBuilding(map, feature);
     });
 
+    map.on("click", "cork-parking-areas-fill", (event) => {
+      const feature = event.features?.[0];
+
+      if (!feature) return;
+
+      focusParkingArea(map, feature);
+    });
+
     map.on("click", (event) => {
       const features = map.queryRenderedFeatures(event.point, {
         layers: ["cork-buildings-fill"],
@@ -82,11 +96,29 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       }
     });
 
+    map.on("click", (event) => {
+      const features = map.queryRenderedFeatures(event.point, {
+        layers: ["cork-parking-areas-fill"],
+      });
+
+      if (features.length === 0) {
+        clearParkingAreaSelection(map);
+      }
+    });
+
     map.on("mouseenter", "cork-buildings-fill", () => {
       map.getCanvas().style.cursor = "pointer";
     });
 
     map.on("mouseleave", "cork-buildings-fill", () => {
+      map.getCanvas().style.cursor = "";
+    });
+
+    map.on("mouseenter", "cork-parking-areas-fill", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+
+    map.on("mouseleave", "cork-parking-areas-fill", () => {
       map.getCanvas().style.cursor = "";
     });
 

@@ -9,7 +9,7 @@ const LABEL_LAYER_ID = "cork-buildings-labels";
 
 let selectedBuildingId: string | number | null = null;
 
-// calculate the bounding box from GeoJSON coordinates.
+// calculate the bounding box from GeoJSON coordinates
 function calculateBounds(geojson: FeatureCollection): LngLatBounds {
   const bounds = new LngLatBounds();
 
@@ -74,7 +74,7 @@ export async function addCampusBuildings(map: MapLibreMap): Promise<void> {
 
     const rawGeoJSON = (await response.json()) as FeatureCollection;
 
-    // Remove features without geometry.
+    // Remove features without geometry
     const buildingsGeoJSON: FeatureCollection = {
       ...rawGeoJSON,
       features: rawGeoJSON.features.filter(
@@ -84,20 +84,20 @@ export async function addCampusBuildings(map: MapLibreMap): Promise<void> {
 
     console.log("Buildings loaded:", buildingsGeoJSON);
 
-    // Avoid duplicate sources.
+    // Avoid duplicate sources
     if (map.getSource(SOURCE_ID)) return;
 
     // Calculate bounds before adding the source.
     const bounds = calculateBounds(buildingsGeoJSON);
 
-    // Add buildings source.
+    // Add buildings source
     map.addSource(SOURCE_ID, {
       type: "geojson",
       data: buildingsGeoJSON,
       promoteId: "fid",
     });
 
-    // Building fill.
+    // Building fill
     map.addLayer({
       id: FILL_LAYER_ID,
       type: "fill",
@@ -113,7 +113,7 @@ export async function addCampusBuildings(map: MapLibreMap): Promise<void> {
       },
     });
 
-    // Building outlines.
+    // Building outlines
     map.addLayer({
       id: OUTLINE_LAYER_ID,
       type: "line",
@@ -130,56 +130,56 @@ export async function addCampusBuildings(map: MapLibreMap): Promise<void> {
       },
     });
 
-    // Building labels.
-    map.addLayer({
-      id: LABEL_LAYER_ID,
-      type: "symbol",
-      source: SOURCE_ID,
-      minzoom: 16,
-      filter: [
-        "any",
-        [
-          "all",
-          ["has", "Section_Name"],
-          ["!=", ["get", "Section_Name"], ""],
-          ["!=", ["get", "Section_Name"], null],
-        ],
-        [
-          "all",
-          ["has", "Building_Name"],
-          ["!=", ["get", "Building_Name"], ""],
-          ["!=", ["get", "Building_Name"], null],
-        ],
-      ],
-      layout: {
-        "text-field": [
-          "case",
-          [
-            "all",
-            ["has", "Section_Name"],
-            ["!=", ["get", "Section_Name"], null],
-            ["!=", ["get", "Section_Name"], ""],
-          ],
-          ["get", "Section_Name"],
-          ["coalesce", ["get", "Building_Name"], ""],
-        ],
-        "text-font": ["Noto Sans Regular"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 16, 12, 19, 14],
-        "symbol-placement": "point",
-        "text-anchor": "center",
-        "text-justify": "center",
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-      },
-      paint: {
-        "text-color": "#ffffff",
-        "text-halo-color": "#133d39",
-        "text-halo-width": 2,
-        "text-halo-blur": 1,
-      },
-    });
+    // Building labels
+    // map.addLayer({
+    //   id: LABEL_LAYER_ID,
+    //   type: "symbol",
+    //   source: SOURCE_ID,
+    //   minzoom: 16,
+    //   filter: [
+    //     "any",
+    //     [
+    //       "all",
+    //       ["has", "Section_Name"],
+    //       ["!=", ["get", "Section_Name"], ""],
+    //       ["!=", ["get", "Section_Name"], null],
+    //     ],
+    //     [
+    //       "all",
+    //       ["has", "Building_Name"],
+    //       ["!=", ["get", "Building_Name"], ""],
+    //       ["!=", ["get", "Building_Name"], null],
+    //     ],
+    //   ],
+    //   layout: {
+    //     "text-field": [
+    //       "case",
+    //       [
+    //         "all",
+    //         ["has", "Section_Name"],
+    //         ["!=", ["get", "Section_Name"], null],
+    //         ["!=", ["get", "Section_Name"], ""],
+    //       ],
+    //       ["get", "Section_Name"],
+    //       ["coalesce", ["get", "Building_Name"], ""],
+    //     ],
+    //     "text-font": ["Noto Sans Regular"],
+    //     "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 16, 12, 19, 14],
+    //     "symbol-placement": "point",
+    //     "text-anchor": "center",
+    //     "text-justify": "center",
+    //     "text-allow-overlap": false,
+    //     "text-ignore-placement": false,
+    //   },
+    //   paint: {
+    //     "text-color": "#ffffff",
+    //     "text-halo-color": "#133d39",
+    //     "text-halo-width": 2,
+    //     "text-halo-blur": 1,
+    //   },
+    // });
 
-    // Zoom to buildings.
+    // Zoom to buildings
     if (!bounds.isEmpty()) {
       map.fitBounds(bounds, {
         padding: 60,
@@ -205,8 +205,8 @@ export function focusBuilding(map: MapLibreMap, feature: GeoJSON.Feature): void 
 
   map.fitBounds(bounds, {
     padding: 100,
-    maxZoom: 19,
-    duration: 800,
+    maxZoom: 18,
+    duration: 500,
   });
 }
 
