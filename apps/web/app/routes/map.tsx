@@ -1,9 +1,12 @@
+import type { Feature } from "geojson";
 import { useEffect, useRef } from "react";
 import { Map, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import { addCampusPerimeter } from "../components/map/CampusPerimeter";
 import { addCampusGreenSpaces } from "~/components/map/CampusGreenSpaces";
+import { addSportsFacilities, focusSportsFacility } from "../components/map/SportsFacilities";
+
 import {
   focusBuilding,
   clearBuildingSelection,
@@ -64,6 +67,7 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
 
       await addCampusBuildings(map);
       await addCampusParkingAreas(map);
+      await addSportsFacilities(map);
     });
 
     map.addControl(new NavigationControl(), "top-right");
@@ -104,6 +108,22 @@ export function MapView({ center = [-8.4756, 51.8985], zoom = 12 }: MapProps) {
       if (features.length === 0) {
         clearParkingAreaSelection(map);
       }
+    });
+
+    map.on("click", "cork-sports-indoor-fill", (e) => {
+      const feature = e.features?.[0];
+
+      if (!feature) return;
+
+      focusSportsFacility(map, feature as Feature);
+    });
+
+    map.on("click", "cork-sports-fill", (e) => {
+      const feature = e.features?.[0];
+
+      if (!feature) return;
+
+      focusSportsFacility(map, feature as Feature);
     });
 
     map.on("mouseenter", "cork-buildings-fill", () => {
