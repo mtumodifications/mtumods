@@ -82,7 +82,7 @@ function smoothGeoJSON(
 
 export async function addCampusPerimeter(map: MapLibreMap) {
   try {
-    const response = await fetch("/data/geojson/campus/cork_campus_perimeter.geojson");
+    const response = await fetch("/data/geojson/boundary/mbt_campus.geojson");
 
     if (!response.ok) {
       throw new Error(`HTTP error: ${response.status}`);

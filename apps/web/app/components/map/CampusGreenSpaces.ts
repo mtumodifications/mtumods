@@ -42,7 +42,7 @@ function getFeatureBounds(feature: Feature): LngLatBounds {
 // Add green spaces to the map.
 export async function addCampusGreenSpaces(map: MapLibreMap): Promise<void> {
   try {
-    const response = await fetch("/data/geojson/campus/cork_green_spaces.geojson");
+    const response = await fetch("/data/geojson/boundary/mbt_green_areas.geojson");
 
     if (!response.ok) {
       throw new Error(`Greenspace HTTP error: ${response.status}`);

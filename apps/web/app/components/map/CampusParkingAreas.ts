@@ -8,7 +8,7 @@ const OUTLINE_LAYER_ID = "cork-parking-areas-outline";
 
 let selectedParkingAreaId: string | number | null = null;
 
-// Calculate the bounding box of a feature.
+// Calculate the bounding box of a feature
 function getFeatureBounds(feature: Feature): LngLatBounds {
   const bounds = new LngLatBounds();
 
@@ -38,10 +38,10 @@ function getFeatureBounds(feature: Feature): LngLatBounds {
   return bounds;
 }
 
-// Add parking areas to the map.
+// Add parking areas to the map
 export async function addCampusParkingAreas(map: MapLibreMap): Promise<void> {
   try {
-    const response = await fetch("/data/geojson/transport/cork_parking_areas.geojson");
+    const response = await fetch("/data/geojson/transport/mbt_parking_areas_outline.geojson");
 
     if (!response.ok) {
       throw new Error(`Parking Areas HTTP error: ${response.status}`);
@@ -94,7 +94,7 @@ export async function addCampusParkingAreas(map: MapLibreMap): Promise<void> {
       },
     });
 
-    // Parking area outlines.
+    // Parking area outlines
     map.addLayer({
       id: OUTLINE_LAYER_ID,
       type: "line",
@@ -120,9 +120,9 @@ export async function addCampusParkingAreas(map: MapLibreMap): Promise<void> {
   }
 }
 
-// Select a parking area.
+// Select a parking area
 export function selectParkingArea(map: MapLibreMap, parkingAreaId: string | number): void {
-  // Deselect previously selected parking area.
+  // Deselect previously selected parking area
   if (selectedParkingAreaId !== null) {
     map.setFeatureState(
       {
@@ -135,7 +135,7 @@ export function selectParkingArea(map: MapLibreMap, parkingAreaId: string | numb
 
   selectedParkingAreaId = parkingAreaId;
 
-  // Highlight selected parking area.
+  // Highlight selected parking area
   map.setFeatureState(
     {
       source: SOURCE_ID,
@@ -145,7 +145,7 @@ export function selectParkingArea(map: MapLibreMap, parkingAreaId: string | numb
   );
 }
 
-// Deselect currently selected parking area.
+// Deselect currently selected parking area
 export function deselectParkingArea(map: MapLibreMap): void {
   if (selectedParkingAreaId === null) return;
 
@@ -160,12 +160,12 @@ export function deselectParkingArea(map: MapLibreMap): void {
   selectedParkingAreaId = null;
 }
 
-// Clear parking area selection.
+// Clear parking area selection
 export function clearParkingAreaSelection(map: MapLibreMap): void {
   deselectParkingArea(map);
 }
 
-// Select and zoom to a parking area.
+// Select and zoom to a parking area
 export function focusParkingArea(map: MapLibreMap, feature: Feature): void {
   if (feature.id === undefined) return;
 

@@ -66,7 +66,7 @@ function getFeatureBounds(feature: GeoJSON.Feature): LngLatBounds {
 
 export async function addCampusBuildings(map: MapLibreMap): Promise<void> {
   try {
-    const response = await fetch("/data/geojson/building_outlines/cork_buildings.geojson");
+    const response = await fetch("/data/geojson/buildings/mbt_buildings_outline.geojson");
 
     if (!response.ok) {
       throw new Error(`Buildings HTTP error: ${response.status}`);
